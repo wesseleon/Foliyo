@@ -1,0 +1,30 @@
+[package]
+name = "foliyo-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Foliyo command line: convert, inspect, render, run commands, MCP server"
+
+[[bin]]
+name = "foliyo-cli"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+foliyo-doc = { workspace = true }
+foliyo-engine = { workspace = true }
+foliyo-render = { workspace = true }
+foliyo-mcp = { workspace = true }
+foliyo-zotero = { workspace = true }
+foliyo-validate = { workspace = true }
+serde_json = { workspace = true }
+sys-locale = "0.3"
+
+[dev-dependencies]
+foliyo-fonts = { workspace = true }
+foliyo-geom = { workspace = true, features = ["image"] }
+image = { workspace = true }
+craft-zip = { workspace = true }

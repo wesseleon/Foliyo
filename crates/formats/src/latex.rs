@@ -1,0 +1,33 @@
+//! LaTeX (`.tex`) import and export via `craft-latex`.
+
+use foliyo_doc::{Document, SectionProps};
+
+pub use craft_latex::{escape_text, latex_to_linear, linear_to_latex};
+
+use crate::{from_shared, to_shared};
+
+pub fn import(bytes: &[u8]) -> Result<Document, String> {
+    from_shared(craft_latex::import(bytes))
+}
+
+pub fn import_on(bytes: &[u8], page: &SectionProps) -> Result<Document, String> {
+    let mut d = import(bytes)?;
+    d.last_section = page.clone();
+    Ok(d)
+}
+
+pub fn parse(text: &str) -> craft_flow::Flow {
+    craft_latex::parse(text)
+}
+
+/// The header line the shared LaTeX writer starts with, and Foliyo's in its place.
+const SHARED_HEADER: &str = "% Written by WordCraft (https://getartcraft.com/apps/wordcraft).\n";
+const HEADER: &str = "% Written by Foliyo (https://github.com/wesseleon/Foliyo).\n";
+
+pub fn export(doc: &Document) -> Result<String, String> {
+    let tex = craft_latex::export(&to_shared(doc)?);
+    Ok(match tex.strip_prefix(SHARED_HEADER) {
+        Some(rest) => format!("{HEADER}{rest}"),
+        None => tex,
+    })
+}

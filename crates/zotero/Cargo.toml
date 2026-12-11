@@ -1,0 +1,21 @@
+[package]
+name = "foliyo-zotero"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Foliyo Zotero integration: Zotero's word-processor wire protocol, answered against an engine Session"
+
+[lints]
+workspace = true
+
+[dependencies]
+foliyo-doc = { workspace = true }
+foliyo-engine = { workspace = true }
+foliyo-formats = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+foliyo-docx = { workspace = true }
+proptest = { workspace = true }
